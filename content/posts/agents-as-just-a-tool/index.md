@@ -10,7 +10,7 @@ The agent gives me two things: more thoroughness (which is now always better) an
 
 I _could_ sit down on a quiet day (which never happens) and type up a technical design doc for the team.
 
-I _could_ dog through the logs and metrics correlating the latency bump from overnight.
+I _could_ dig through the logs and metrics correlating the latency bump from overnight.
 
 I _could_ grep the codebase for the error message and trace through the code manually.
 
