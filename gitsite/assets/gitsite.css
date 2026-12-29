@@ -1,8 +1,9 @@
 /* Styles for gitsite pages, on top of the blog's bulma.min.css and overrides.css. */
-.crumbs, .meta, .commits .sha, .tree, .diffstat, .projectlinks, .path {
+.crumbs, .meta, .commits .sha, .tree, .diffstat, .projectlinks, .path, .filediff > summary {
   font-family: 'Overpass Mono', monospace;
 }
 html { background-color: #1a1a1a; }
+body { font-family: 'Nunito', sans-serif; }
 .content h1, .content h3, .content h4, .content h5, .content h6, .content th { color: #e0e0e0; }
 .crumbs { margin-bottom: 1rem; }
 .meta { font-size: 0.85rem; opacity: 0.75; }
