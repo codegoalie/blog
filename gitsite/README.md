@@ -35,7 +35,7 @@ make test
 ## First-time Netlify setup
 
 1. Create a second, empty site in Netlify with no git repository connected. Note
-   its Site ID and its `*.netlify.app` address.
+   its Project ID (a UUID, not the site's name) and its `*.netlify.app` address.
 2. Create a personal access token (User settings, Applications).
 3. On mundungus, as `ubuntu`:
 
@@ -56,7 +56,7 @@ make test
    ```toml
    [[redirects]]
    from = "/projects/*"
-   to = "https://YOUR-SITE.netlify.app/projects/:splat"
+   to = "https://resilient-scone-af3119.netlify.app/projects/:splat"
    status = 200
    force = true
    ```
