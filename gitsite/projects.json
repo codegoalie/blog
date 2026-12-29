@@ -1,0 +1,10 @@
+{
+  "site_url": "https://codegoalie.com",
+  "git_root": "/srv/git",
+  "projects": [
+    {
+      "name": "marel",
+      "description": "A programming puzzle game for young children"
+    }
+  ]
+}

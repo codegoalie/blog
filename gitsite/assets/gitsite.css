@@ -1,0 +1,57 @@
+/* Styles for gitsite pages, on top of the blog's bulma.min.css and overrides.css. */
+.crumbs, .meta, .commits .sha, .tree, .diffstat, .projectlinks, .path {
+  font-family: 'Overpass Mono', monospace;
+}
+html { background-color: #1a1a1a; }
+.content h1, .content h3, .content h4, .content h5, .content h6, .content th { color: #e0e0e0; }
+.crumbs { margin-bottom: 1rem; }
+.meta { font-size: 0.85rem; opacity: 0.75; }
+.note { font-style: italic; margin: 0.5rem 0; }
+.path { overflow-wrap: anywhere; }
+
+.projectlinks { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0.5rem 0 1.5rem; }
+.box .projectlinks { margin-bottom: 0; }
+.box { overflow-wrap: anywhere; }
+
+/* Wide code and tables scroll inside their own box. */
+pre { overflow-x: auto; max-width: 100%; padding: 1rem; }
+/* Bulma colours code blocks light; the blog relies on highlight.js to undo it. */
+pre code, .content pre code { font-size: 0.85rem; padding: 0; background: transparent; color: inherit; overflow-x: visible; }
+pre.clone { margin: 0.75rem 0; background-color: #1a1a1a; }
+pre.plain, pre.message { white-space: pre-wrap; overflow-wrap: anywhere; }
+.readme img { max-width: 100%; }
+.readme table { display: block; overflow-x: auto; }
+.readme { overflow-wrap: break-word; }
+
+.commits li {
+  display: flex; flex-wrap: wrap; gap: 0 0.75rem; align-items: baseline;
+  padding: 0.35rem 0; border-bottom: 1px solid #333;
+}
+.commits .subject { flex: 1 1 16rem; min-width: 0; overflow-wrap: anywhere; }
+.month { margin-top: 1.5rem; }
+
+dl.meta { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.2rem 1rem; margin-bottom: 1rem; }
+dl.meta dd { overflow-wrap: anywhere; }
+.diffstat { margin-bottom: 1rem; overflow-wrap: anywhere; }
+.plus { color: #98c379; }
+.minus { color: #e06c75; }
+
+.filediff { margin-bottom: 1rem; border: 1px solid #3d3d3d; border-radius: 6px; }
+.filediff > summary { padding: 0.5rem 0.75rem; cursor: pointer; overflow-wrap: anywhere; }
+.filediff pre { margin: 0; padding: 0.5rem 0; }
+.filediff .note { padding: 0 0.75rem; }
+pre.diff code { display: block; width: max-content; min-width: 100%; padding: 0; }
+pre.diff span { display: block; padding: 0 0.75rem; }
+pre.diff .add { background: rgba(80, 160, 80, 0.22); }
+pre.diff .del { background: rgba(200, 70, 80, 0.22); }
+pre.diff .hunk { color: #61afef; }
+
+.tree { line-height: 1.8; overflow-wrap: anywhere; }
+.tree .tree { padding-left: 1.25rem; border-left: 1px solid #3d3d3d; margin-left: 0.3rem; }
+.tree summary, .filediff > summary { display: list-item; cursor: pointer; }
+.filediff > summary { list-style-position: inside; }
+
+.source pre { padding: 0.75rem; font-size: 0.85rem; }
+.source .ln, .source .lnlinks { user-select: none; }
+.source a.lnlinks { color: #7f848e; }
+.source .line:has(:target) { background: rgba(230, 200, 80, 0.2); }

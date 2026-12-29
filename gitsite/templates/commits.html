@@ -1,0 +1,17 @@
+{{define "content" -}}
+{{template "projectlinks" .Project}}
+<h1 class="title is-3">Commits</h1>
+{{$base := .Project.Base}}
+{{range .Data}}
+<h2 class="title is-5 month">{{.Name}}</h2>
+<ul class="commits">
+  {{range .Commits}}
+  <li>
+    <a class="sha" href="{{$base}}commit/{{.SHA}}/">{{.Short}}</a>
+    <span class="subject">{{.Subject}}{{range .Tags}} <span class="tag">{{.}}</span>{{end}}</span>
+    <span class="meta">{{.Author}}, {{.CommitAt.Format "Jan 2"}}</span>
+  </li>
+  {{end}}
+</ul>
+{{end}}
+{{- end}}

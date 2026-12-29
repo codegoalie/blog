@@ -1,0 +1,29 @@
+{{define "content" -}}
+{{template "projectlinks" .Project}}
+{{$base := .Project.Base}}
+{{with .Data.Commit}}
+<h1 class="title is-4">{{.Subject}}</h1>
+<dl class="meta">
+  <dt>commit</dt><dd><code>{{.SHA}}</code>{{range .Tags}} <span class="tag">{{.}}</span>{{end}}</dd>
+  {{range .Parents}}<dt>parent</dt><dd><a href="{{$base}}commit/{{.}}/"><code>{{.}}</code></a></dd>{{end}}
+  <dt>author</dt><dd>{{.Author}}, {{.AuthorAt.Format "January 2, 2006 15:04 -0700"}}</dd>
+  <dt>committer</dt><dd>{{.Committer}}, {{.CommitAt.Format "January 2, 2006 15:04 -0700"}}</dd>
+</dl>
+{{with .Body}}<pre class="message">{{.}}</pre>{{end}}
+{{if gt (len .Parents) 1}}<p class="note">Merge commit: the changes below are against its first parent.</p>{{end}}
+{{end}}
+<h2 class="title is-5">{{len .Data.Files}} file(s) changed, <span class="plus">+{{.Data.Added}}</span> <span class="minus">&minus;{{.Data.Deleted}}</span></h2>
+<ul class="diffstat">
+  {{range $i, $f := .Data.Files}}
+  <li><code>{{$f.Status}}</code> <a href="#file-{{$i}}">{{if $f.Renamed}}{{$f.OldPath}} &rarr; {{end}}{{$f.Path}}</a>
+    {{if $f.Binary}}<span class="meta">binary</span>{{else}}<span class="plus">+{{$f.Added}}</span> <span class="minus">&minus;{{$f.Deleted}}</span>{{end}}</li>
+  {{end}}
+</ul>
+{{range $i, $f := .Data.Files}}
+<details class="filediff" id="file-{{$i}}" open>
+  <summary>{{if $f.Renamed}}{{$f.OldPath}} &rarr; {{end}}{{$f.Path}}</summary>
+  {{if $f.Note}}<p class="note">{{$f.Note}}</p>{{else}}<pre class="diff"><code>{{range $f.Lines}}<span class="{{.Class}}">{{.Text}}
+</span>{{end}}</code></pre>{{end}}
+</details>
+{{end}}
+{{- end}}
