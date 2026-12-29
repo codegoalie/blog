@@ -1,5 +1,5 @@
 baseurl: "https://codegoalie.com"
-languageCode: "en-us"
+locale: "en-us"
 title: CodeGoalie
 permalinks:
   post: /:year/:month/:day/:title

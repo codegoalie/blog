@@ -34,7 +34,7 @@ This is a Hugo-powered static blog (codegoalie.com) using a custom theme, deploy
 - Responsive design optimized for mobile and desktop
 
 ### Build Process
-- Hugo v0.80.0 static site generator
+- Hugo v0.173.2 static site generator
 - Output directory: `/public/` (ignored in git)
 - Netlify handles automated deployments with different contexts (production, preview, branch)
 - Build includes garbage collection (`--gc`) and minification (`--minify`)
