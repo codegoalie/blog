@@ -3,8 +3,16 @@
   "git_root": "/srv/git",
   "projects": [
     {
+      "name": "rttui",
+      "description": "A terminal UI for Remember the Milk"
+    },
+    {
       "name": "marel",
       "description": "A programming puzzle game for young children"
+    },
+    {
+      "name": "random-motivation",
+      "description": "A server to serve a random quote"
     }
   ]
 }
