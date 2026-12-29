@@ -1,0 +1,16 @@
+{{define "node" -}}
+<ul class="tree">
+{{range .Children}}
+  {{if .File}}
+  <li>{{if .File.PageURL}}<a href="{{.File.PageURL}}">{{.Name}}</a>{{else}}{{.Name}} <span class="meta">submodule</span>{{end}}{{if .File.Symlink}} <span class="meta">symlink</span>{{end}}</li>
+  {{else}}
+  <li><details id="{{.ID}}"><summary>{{.Name}}/</summary>{{template "node" .}}</details></li>
+  {{end}}
+{{end}}
+</ul>
+{{- end}}
+{{define "content" -}}
+{{template "projectlinks" .Project}}
+<h1 class="title is-3">Files</h1>
+{{template "node" .Data}}
+{{- end}}

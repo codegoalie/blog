@@ -1,0 +1,12 @@
+{{define "content" -}}
+<h1 class="title is-2">Projects</h1>
+{{range .Data}}
+<div class="box">
+  <h2 class="title is-4"><a href="{{.Base}}">{{.Name}}</a></h2>
+  <p>{{.Description}}</p>
+  <p class="meta">Last commit <time datetime="{{.Updated.Format "2006-01-02"}}">{{.Updated.Format "January 2, 2006"}}</time></p>
+</div>
+{{else}}
+<p>Nothing here yet.</p>
+{{end}}
+{{- end}}

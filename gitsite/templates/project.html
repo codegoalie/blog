@@ -1,0 +1,11 @@
+{{define "content" -}}
+<div class="box">
+  <h1 class="title is-2">{{.Project.Name}}</h1>
+  <p>{{.Project.Description}}</p>
+  <pre class="clone"><code>git clone {{.Project.CloneURL}}</code></pre>
+  <p><a href="{{.Project.Base}}{{.Project.Name}}.tar.gz">Download {{.Project.Name}}.tar.gz</a></p>
+  {{template "projectlinks" .Project}}
+</div>
+{{with .Data.HTML}}<div class="content readme">{{.}}</div>{{end}}
+{{with .Data.Plain}}<pre class="plain">{{.}}</pre>{{end}}
+{{- end}}

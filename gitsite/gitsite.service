@@ -1,0 +1,8 @@
+[Unit]
+Description=Publish selected git repositories to Netlify
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/gitsite/env
+ExecStart=%h/.local/bin/gitsite publish -config %h/.config/gitsite/projects.json -state %h/.local/state/gitsite
+TimeoutStartSec=30min
