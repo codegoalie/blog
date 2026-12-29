@@ -17,7 +17,7 @@
     <div class="content">
       <p class="categories">
         {{ range .Params.categories }}
-          <a href="{{ $baseUrl }}/categories/{{ lower . | urlize }}" rel="category">{{ . }}</a>
+          <a href="{{ $baseUrl }}categories/{{ lower . | urlize }}" rel="category">{{ . }}</a>
         {{ end }}
       </p>
       <p>{{ .Content }}</p>
