@@ -4,13 +4,16 @@ import (
 	"crypto/sha1"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
+	"time"
 )
 
 // fakeNetlify implements the parts of the API that a digest deploy uses.
@@ -90,9 +93,9 @@ func TestPublish(t *testing.T) {
 	t.Setenv("NETLIFY_SITE_ID", "site")
 	state := filepath.Join(t.TempDir(), "state")
 
-	publish := func(wantErr bool, wantDeploys int) {
+	publish := func(wantErr bool, wantDeploys int, flags ...string) {
 		t.Helper()
-		err := run([]string{"publish", "-config", f.config, "-state", state})
+		err := run(append([]string{"publish", "-config", f.config, "-state", state}, flags...))
 		if (err != nil) != wantErr {
 			t.Fatalf("publish error = %v", err)
 		}
@@ -116,11 +119,28 @@ func TestPublish(t *testing.T) {
 	push("secret:other")
 	publish(false, 1)
 
-	gitCmd(t, f.src, "commit", "-q", "--allow-empty", "-m", "more")
-	push("main")
+	commit := func(msg string) {
+		gitCmd(t, f.src, "commit", "-q", "--allow-empty", "-m", msg)
+		push("main")
+	}
+	failed := filepath.Join(state, "failed")
+
+	commit("more")
 	fake.failUploads = true
 	publish(true, 2)
+	publish(false, 2) // unchanged: backing off
+	publish(true, 3, "-force")
+	old := time.Now().Add(-2 * time.Hour)
+	if err := os.Chtimes(failed, old, old); err != nil {
+		t.Fatal(err)
+	}
+	publish(true, 4)
+	publish(false, 4)
+	commit("fix") // something new is tried at once
 	fake.failUploads = false
-	publish(false, 3) // the failed deploy was not recorded
-	publish(false, 3)
+	publish(false, 5)
+	if _, err := os.Stat(failed); !errors.Is(err, os.ErrNotExist) {
+		t.Errorf("failed file after success: %v", err)
+	}
+	publish(false, 5)
 }

@@ -14,7 +14,12 @@ import (
 	"time"
 )
 
-const deployTimeout = 15 * time.Minute
+const (
+	deployTimeout = 15 * time.Minute
+	// Netlify limits deploys per day, so a failing one is not retried on every
+	// timer run.
+	failureBackoff = time.Hour
+)
 
 // publish builds and deploys the site if anything it depends on has changed
 // since the last successful deploy.
@@ -60,6 +65,14 @@ func publish(cfg *Config, stateDir string, force bool) error {
 	if last, err := os.ReadFile(stateFile); !force && err == nil && string(last) == fingerprint {
 		return nil
 	}
+	failedFile := filepath.Join(stateDir, "failed")
+	if info, err := os.Stat(failedFile); !force && err == nil && time.Since(info.ModTime()) < failureBackoff {
+		if last, err := os.ReadFile(failedFile); err == nil && string(last) == fingerprint {
+			log.Printf("not retrying the deploy that failed at %s until %s; use -force to retry now",
+				info.ModTime().Format(time.RFC3339), info.ModTime().Add(failureBackoff).Format(time.RFC3339))
+			return nil
+		}
+	}
 
 	out := filepath.Join(work, "site")
 	if err := build(cfg, out); err != nil {
@@ -69,9 +82,12 @@ func publish(cfg *Config, stateDir string, force bool) error {
 	defer cancel()
 	id, err := newNetlify(token).deploy(ctx, siteID, out)
 	if err != nil {
-		return fmt.Errorf("deploy: %w", err)
+		return errors.Join(fmt.Errorf("deploy: %w", err), os.WriteFile(failedFile, []byte(fingerprint), 0o600))
 	}
 	log.Printf("published deploy %s", id)
+	if err := os.Remove(failedFile); err != nil && !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
 	tmp := stateFile + ".tmp"
 	if err := os.WriteFile(tmp, []byte(fingerprint), 0o600); err != nil {
 		return err

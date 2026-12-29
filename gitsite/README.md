@@ -73,6 +73,10 @@ make test
 
 ## Logs
 
+After a failed deploy, the same content is not retried for an hour, to stay
+within Netlify's deploy limit; the log says so on each run. A change to the
+config, binary or a published ref, or `-force`, retries at once.
+
 ```sh
 ssh ubuntu@mundungus journalctl --user -u gitsite.service -n 50
 ssh ubuntu@mundungus systemctl --user list-timers gitsite.timer
