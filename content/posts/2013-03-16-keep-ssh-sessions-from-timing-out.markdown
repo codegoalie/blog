@@ -8,8 +8,8 @@ layout: post
 title: Keep ssh sessions from timing out
 ---
 
-The [Ubuntu Blog]('http://embraceubuntu.com') has a nice lil' article
-about [keeping SSH sessions alive]('http://embraceubuntu.com/2006/02/03/keeping-ssh-sessions-alive/')
+The [Ubuntu Blog](http://embraceubuntu.com) has a nice lil' article
+about [keeping SSH sessions alive](http://embraceubuntu.com/2006/02/03/keeping-ssh-sessions-alive/)
 It basically boils down to editing your `/etc/ssh/ssh_config` file and
 adding the following:
 

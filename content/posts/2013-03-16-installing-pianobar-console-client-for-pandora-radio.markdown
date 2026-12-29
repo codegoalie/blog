@@ -16,7 +16,7 @@ client for Pandora will resolve all these issues.
 
 <!--more-->
 However, the install instructions in the readme at the
-[PianoBar Github Repo]('http://github.com/PromyLOPh/pianobar') are very
+[PianoBar Github Repo](http://github.com/PromyLOPh/pianobar) are very
 sparse and for someone pretty new to linux (like me) may be a little
 daunting. In the next few paragraphs, I will try to flesh out the
 installation instructions for PianoBar on Ubuntu linux.
@@ -41,7 +41,7 @@ dependencies you are missing.
 ## 3. Get and install libao
 
 Libao is a cross-platform audio library for playing audio. I followed
-[these instructions from Linux from Scratch]("http://www.linuxfromscratch.org/blfs/view/cvs/multimedia/libao.html")
+[these instructions from Linux from Scratch](http://www.linuxfromscratch.org/blfs/view/cvs/multimedia/libao.html)
 to install it. Download the source from that page. Extract the .tar.gz:
 
     tar -xzf libao-0.8.8
@@ -60,7 +60,7 @@ Then, I retried step 2 to see that I didn't need the LIBAO anymore.
 ## 4. Install FAAD2
 
 Download the bootstrapped .tar.gz from
-[AudioCoding.com]("http://www.audiocoding.com/downloads.html").
+[AudioCoding.com](http://www.audiocoding.com/downloads.html).
 Extract the .tar.gz with:
 
     tar -xzf f@d2-2.7
