@@ -122,7 +122,7 @@ p.categories a:not(:last-child):after {
   content: ' |';
 }
 
-p.summary {
+.summary {
   margin-top: 0.5rem;
 }
 

@@ -11,7 +11,7 @@
         {{ .Date.Format "January 2, 2006" }}
       </h2>
     </div>
-    <p class="summary">{{ .Summary | plainify }}</p>
+    <div class="summary">{{ .Summary }}</div>
     <p class="categories">
       {{ range .Params.categories }}
         <a href="{{ $baseUrl }}categories/{{ lower . | urlize }}" rel="category">{{ . }}</a>
