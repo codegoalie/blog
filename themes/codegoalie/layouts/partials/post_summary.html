@@ -7,12 +7,10 @@
           {{ .Title }}
         </a>
       </h1>
-      <h2 class="subtitle">
-        {{ .Date.Format "January 2, 2006" }}
-      </h2>
     </div>
     <div class="summary">{{ .Summary }}</div>
     <p class="categories">
+      <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
       {{ range .Params.categories }}
         <a href="{{ $baseUrl }}categories/{{ lower . | urlize }}" rel="category">{{ . }}</a>
       {{ end }}

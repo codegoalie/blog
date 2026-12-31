@@ -122,8 +122,14 @@ p.categories a:not(:last-child):after {
   content: ' |';
 }
 
+.post-date {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-right: 0.75rem;
+}
+
 .summary {
-  margin-top: 0.5rem;
+  margin-top: 1rem;
 }
 
 div#profile {
