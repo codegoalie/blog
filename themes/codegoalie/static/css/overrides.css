@@ -128,6 +128,10 @@ p.categories a:not(:last-child):after {
   margin-right: 0.75rem;
 }
 
+.section.post-summary {
+  padding-bottom: 20px;
+}
+
 .summary {
   margin-top: 1rem;
 }
